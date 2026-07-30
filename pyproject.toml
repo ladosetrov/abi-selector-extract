@@ -1,0 +1,7 @@
+[project]
+name = "abi-selector-extract"
+version = "0.1.0"
+description = "Extract ABI function selectors and event topics."
+authors = [{ name = "Tessa Foster" }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
