@@ -109,6 +109,17 @@ class CliTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn('invalid JSON', errors.getvalue())
 
+    def test_defaults_to_both_groups(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write_abi(tmp)
+            output = io.StringIO()
+            with redirect_stdout(output):
+                code = main([str(path)])
+        self.assertEqual(code, 0)
+        text = output.getvalue()
+        self.assertIn('transfer(address,uint256)', text)
+        self.assertIn('Transfer(address,address,uint256)', text)
+
 
 if __name__ == '__main__':
     unittest.main()
